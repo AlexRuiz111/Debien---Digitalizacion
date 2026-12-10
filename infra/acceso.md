@@ -96,4 +96,4 @@ El `.env` no se sube: está en `.gitignore` del proyecto.
 - http://192.168.195.2:3000/api/version → `{"version":"0.0.0-dev","commit":"sin-commit","entorno":"desarrollo","minClientVersion":"0.0.0"}`
 - http://192.168.195.2:3000/api/avisos → los 3 avisos de ejemplo
 
-Captura: `captura-api-version.png`.
+Captura: `captura_de_pantalla.png`.
