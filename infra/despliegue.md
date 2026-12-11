@@ -163,7 +163,7 @@ curl -sS http://grupo2.aula.local/api/version              # 1.0.0 · produccion
 
 Navegador de mi equipo en `http://grupo2.aula.local`: «API conectada», los 3 avisos y abajo `v1.0.0 · sin-commit · produccion`.
 
-Captura: `captura_tablon.png`.
+Capturas: `tablon1.png` y `tablon2.png`.
 
 ## Qué no se sube
 
