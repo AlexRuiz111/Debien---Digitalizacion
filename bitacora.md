@@ -83,3 +83,15 @@ Cosas a tener en cuenta (para la A6):
 - La versión que enseña `/api/version` sale de `APP_VERSION` en el `.env`, escrita a mano: al desplegar otra versión no cambia sola.
 - Al extraer con `sudo`, todo queda de root: sin `chown -R tablon:tablon` el servicio da «Permission denied».
 - `config.js` llega en el artefacto con `localhost:3000`: hay que cambiarlo en cada despliegue o sobrescribirá el bueno.
+
+
+## A6 · Qué falló y qué aprendí
+
+| Problema | Causa | Solución |
+|---|---|---|
+| Lancé el testigo en la pestaña que usaba para dev | Solo tenía dos pestañas abiertas | Abrí una tercera con `+` y numeré las pestañas: 1ª pro, 2ª testigo, 3ª dev |
+| La vuelta atrás falló entera la primera vez | Teclee `stop`, `tar`, `chown` y `start` en dev en vez de en pro | Repetirla en la pestaña de pro; mirar siempre el prompt (`alex@pro` / `alex@dev`) antes de pulsar Enter |
+| La hora de fin no era real | Escribí `date +%T` después de mandar las capturas | Sacar la hora de comprobación del registro de Nginx (`/var/log/nginx/access.log`) |
+| `/tmp/tablon-1.0.0.tgz` ya no estaba en pro | `/tmp` se vacía al reiniciar | Volver a copiarlo desde `~/artefactos` en dev |
+
+Resultado: unos 40-60 s por despliegue y 9-10 s sin servicio en cada uno. Este es el número que se comparará en la UD4 con el despliegue automático.
