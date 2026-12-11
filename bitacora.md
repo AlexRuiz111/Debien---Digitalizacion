@@ -60,3 +60,12 @@ sudo systemctl restart networking
 
 ## 5. Copia de seguridad
 - Se generó una snapshot inicial en ambas máquinas desde la interfaz web de Proxmox, nombrada `recien-clonada`.
+
+
+## A4 · Qué falló y cómo lo arreglé
+
+| Problema | Causa | Solución |
+|---|---|---|
+| `apt install ufw` fallaba con «Fallo temporal al resolver deb.debian.org» | El clon `pro` tenía la puerta de enlace mal (`192.168.195.1`) y `/etc/resolv.conf` sin `nameserver`; `ping 8.8.8.8` daba *Destination Host Unreachable* | Comparé con dev (que sí funciona) y copié su configuración: `gateway 192.168.200.1` en `/etc/network/interfaces`, `ip route replace default via 192.168.200.1 dev ens18 onlink` para aplicarlo sin reiniciar la red, y `nameserver 192.168.200.1` en `/etc/resolv.conf` |
+| Me asusté con «6.046 MB available» al instalar Nginx | En español el punto separa miles | Son 6 GB libres, no hacía falta hacer nada |
+| `curl` desde pro daba «orden no encontrada» | Lancé la comprobación en la máquina equivocada; pro no tiene curl | La comprobación se hace desde dev, que es la idea: probar desde fuera |
