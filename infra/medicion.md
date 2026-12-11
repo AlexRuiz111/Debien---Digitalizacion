@@ -2,7 +2,7 @@
 
 Autor: Alex · Grupo 2 · Testigo en `dev.grupo2` contra `http://grupo2.aula.local/api/version` · Producción en `pro.grupo2`
 
-Fecha: 11 de diciembre de 2026. Fichero del testigo: [`testigo.txt`](testigo.txt) (970 líneas, una por segundo).
+Fecha: 11 de diciembre de 2026. Fichero del testigo: [`testigo.txt`](testigo.txt) (1454 líneas, una por segundo; las mediciones van de 17:51 a 18:01 y el resto es el testigo corriendo hasta que se paró).
 
 ## Resultado
 
