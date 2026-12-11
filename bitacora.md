@@ -69,3 +69,17 @@ sudo systemctl restart networking
 | `apt install ufw` fallaba con «Fallo temporal al resolver deb.debian.org» | El clon `pro` tenía la puerta de enlace mal (`192.168.195.1`) y `/etc/resolv.conf` sin `nameserver`; `ping 8.8.8.8` daba *Destination Host Unreachable* | Comparé con dev (que sí funciona) y copié su configuración: `gateway 192.168.200.1` en `/etc/network/interfaces`, `ip route replace default via 192.168.200.1 dev ens18 onlink` para aplicarlo sin reiniciar la red, y `nameserver 192.168.200.1` en `/etc/resolv.conf` |
 | Me asusté con «6.046 MB available» al instalar Nginx | En español el punto separa miles | Son 6 GB libres, no hacía falta hacer nada |
 | `curl` desde pro daba «orden no encontrada» | Lancé la comprobación en la máquina equivocada; pro no tiene curl | La comprobación se hace desde dev, que es la idea: probar desde fuera |
+
+
+## A5 · Qué falló y qué aprendí
+
+| Problema | Causa | Solución |
+|---|---|---|
+| `scp` lanzado en pro en vez de en dev | Me confundí de pestaña | Los ficheros salen siempre de dev; en pro solo se recibe y se ejecuta |
+| `journalctl -u tablon-api` decía «No entries» | Mi usuario no está en el grupo que puede leer el registro del sistema | `sudo journalctl -u tablon-api -n 5 --no-pager` |
+| Añadí la línea de `grupo2.aula.local` también en el hosts de pro | Confusión de pestaña | No molesta; el nombre lo necesitan dev y mi equipo, que son los que preguntan |
+
+Cosas a tener en cuenta (para la A6):
+- La versión que enseña `/api/version` sale de `APP_VERSION` en el `.env`, escrita a mano: al desplegar otra versión no cambia sola.
+- Al extraer con `sudo`, todo queda de root: sin `chown -R tablon:tablon` el servicio da «Permission denied».
+- `config.js` llega en el artefacto con `localhost:3000`: hay que cambiarlo en cada despliegue o sobrescribirá el bueno.
