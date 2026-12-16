@@ -95,3 +95,4 @@ Cosas a tener en cuenta (para la A6):
 | `/tmp/tablon-1.0.0.tgz` ya no estaba en pro | `/tmp` se vacía al reiniciar | Volver a copiarlo desde `~/artefactos` en dev |
 
 Resultado: unos 40-60 s por despliegue y 9-10 s sin servicio en cada uno. Este es el número que se comparará en la UD4 con el despliegue automático.
+
