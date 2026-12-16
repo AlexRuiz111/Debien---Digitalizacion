@@ -51,8 +51,10 @@ Horas de comprobación en el navegador (**pro**):
 sudo grep '"GET / ' /var/log/nginx/access.log | awk '{print $4}' | tail -8
 ```
 
-sudo sed -i 's#<h1>.*</h1>#<h1>recuperacion</h1>#' /opt/tablon/web/index.html
 La 1.1.0 cambia el título de la cabecera (`Tablón de avisos del grupo 2`) y sube la versión con `npm version 1.1.0 --no-git-tag-version` (commit `9baf69d`).
+```bash
+sudo sed -i 's#<h1>.*</h1>#<h1>recuperacion</h1>#' /opt/tablon/web/index.html
+```
 
 ## Problemas encontrados al desplegar a mano
 
